@@ -1,17 +1,22 @@
 {
   "name": "app",
   "version": "1.0.0",
-  "description": "",
+  "description": "Painel da Feira de Ciências (HTML, Tailwind e TypeScript)",
   "main": "index.js",
   "scripts": {
     "dev": "tailwindcss -i ./src/input.css -o ./src/output.css --watch=always",
-    "build": "tailwindcss -i ./src/input.css -o ./src/output.css --minify"
+    "watch:ts": "tsc --watch --preserveWatchOutput",
+    "build:css": "tailwindcss -i ./src/input.css -o ./src/output.css --minify",
+    "build:ts": "tsc",
+    "build": "npm run build:css && npm run build:ts",
+    "check": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
   }
 }

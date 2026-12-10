@@ -4,6 +4,12 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+  typescript:
+    build: .
+    command: npm run watch:ts
+    volumes:
+      - .:/app
+      - /app/node_modules
   web:
     image: nginx:alpine
     ports:

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feira de Ciências 2026</title>
     <link href="./src/output.css" rel="stylesheet">
-    <script type="module" src="./src/script.js"></script>
+    <script type="module" src="./dist/script.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
     <style>
@@ -24,10 +24,11 @@
             <h1 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Feira de Ciências e Inovação</h1>
             <p class="text-lg md:text-xl text-indigo-100 font-light max-w-2xl mx-auto">Apresentando os projetos Científicos dos nossos alunos.</p>
 
-            <nav class="flex items-center justify-center gap-8 w-full py-6" aria-label="Navegação principal">
-                <a class="text-xl" href="#sobre-feira" aria-current="page">Informações</a>
-                <a class="text-xl" href="#projetos">Projetos</a>
-                <a class="text-xl" href="#resultados">Resultados</a>
+            <nav class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 w-full py-6" aria-label="Navegação principal">
+                <a class="text-xl rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#sobre-feira" aria-current="page">Informações</a>
+                <a class="text-xl rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#projetos">Projetos</a>
+                <a class="text-xl rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#avaliacao">Avaliação</a>
+                <a class="text-xl rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#resultados">Resultados</a>
             </nav>
         </div>
     </header>
@@ -131,13 +132,64 @@
             </div>
         </section>
 
+        <section id="avaliacao" aria-labelledby="titulo-avaliacao">
+            <div class="mb-6 border-b-2 border-indigo-100 pb-2">
+                <h2 id="titulo-avaliacao" class="text-2xl font-bold text-indigo-900">Registrar Avaliação</h2>
+            </div>
+
+            <div class="pb-3">
+                <p class="text-lg text-slate-600 leading-relaxed mb-4">Escolha um projeto, selecione um critério e informe a nota de 0 a 10. A média do projeto é recalculada na hora e a classificação ao lado é atualizada. Se o critério já tiver nota, ela será substituída pela nova.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <form id="form-avaliacao" class="bg-white rounded-2xl shadow-md p-6 border border-slate-100 space-y-4" aria-labelledby="titulo-form" novalidate>
+                    <h3 id="titulo-form" class="text-xl font-bold text-slate-800"><i class="fa-solid fa-pen-to-square text-indigo-500 mr-2" aria-hidden="true"></i>Nova nota</h3>
+
+                    <div>
+                        <label for="select-projeto" class="block text-sm font-semibold text-slate-700 mb-1">Projeto</label>
+                        <select id="select-projeto" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-invalid:border-red-500">
+                            <option value="">Selecione um projeto</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="select-criterio" class="block text-sm font-semibold text-slate-700 mb-1">Critério</label>
+                        <select id="select-criterio" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-invalid:border-red-500">
+                            <option value="">Selecione um critério</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="input-nota" class="block text-sm font-semibold text-slate-700 mb-1">Nota (de 0 a 10)</label>
+                        <input id="input-nota" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 8,5" aria-describedby="ajuda-nota" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 aria-invalid:border-red-500">
+                        <p id="ajuda-nota" class="mt-1 text-xs text-slate-500">Use no máximo uma casa decimal. Vírgula ou ponto são aceitos.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button type="submit" class="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Registrar nota</button>
+                        <button type="button" id="botao-limpar" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Limpar notas do projeto</button>
+                    </div>
+
+                    <p id="mensagem-formulario" class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2"><i class="fa-solid fa-trophy text-amber-500 mr-2" aria-hidden="true"></i>Classificação dos Projetos</h3>
+                    <p class="text-sm text-slate-500 mb-4">Ordenada pela média das notas por critério, da maior para a menor. A ordem dos cards em "Projetos Apresentados" não muda.</p>
+
+                    <ol id="lista-ranking" class="space-y-2" aria-label="Classificação dos projetos"></ol>
+                    <p id="ranking-vazio" class="rounded-lg border border-dashed border-slate-300 p-4 text-sm text-slate-600" hidden>Nenhum projeto avaliado ainda. Registre uma nota para ver a classificação.</p>
+                </div>
+            </div>
+        </section>
+
         <section id="resultados">
             <div class="mb-6 border-b-2 border-indigo-100 pb-2">
                 <h2 class="text-2xl font-bold text-indigo-900">Resultados da Feira</h2>
             </div>
                 
             <div class="pb-3">
-                <p class="text-lg text-slate-600 leading-relaxed mb-4">Confira o desempenho geral dos projetos apresentados, incluindo a soma das notas, a média alcançada e a quantidade de projetos que superaram a nota de referência. A classificação geral é calculada automaticamente com base na média.</p>
+                <p class="text-lg text-slate-600 leading-relaxed mb-4">Confira o desempenho geral dos projetos apresentados, incluindo a soma das notas, a média alcançada e a quantidade de projetos que superaram a nota de referência. A classificação geral é calculada automaticamente com base na média e é atualizada sempre que uma nota é registrada.</p>
             </div>
             
             <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-500">
